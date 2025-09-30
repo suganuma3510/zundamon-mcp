@@ -16,7 +16,7 @@ MAX_TEXT_LENGTH = 1000
 MIN_TEXT_LENGTH = 1
 
 # 音声再生設定
-AFPLAY_TIMEOUT = 30
+AFPLAY_TIMEOUT = 300
 TEMP_FILE_SUFFIX = ".wav"
 
 # エラータイプ定数
@@ -318,17 +318,6 @@ class AudioPlayer:
                 cls._cleanup_temp_file(temp_file_path)
 
 
-def create_success_response(text: str, speaker: int, speed_scale: float) -> Dict[str, Any]:
-    """成功レスポンスを作成"""
-    return {
-        "success": True,
-        "message": f"テキスト「{text}」を正常に再生しました（話者ID: {speaker}, 速度: {speed_scale}）",
-        "text": text,
-        "speaker": speaker,
-        "speedScale": speed_scale
-    }
-
-
 @mcp.tool()
 async def speak_text(text: str, speaker: int = 1, speedScale: float = 1.0) -> Dict[str, Any]:
     """
@@ -362,7 +351,9 @@ async def speak_text(text: str, speaker: int = 1, speedScale: float = 1.0) -> Di
         play_result = AudioPlayer.play_audio_data(audio_data)
         
         if play_result["success"]:
-            return create_success_response(text, speaker, speedScale)
+            return {
+                "success": True
+            }
         else:
             return play_result
         
