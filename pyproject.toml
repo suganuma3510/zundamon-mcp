@@ -1,9 +1,10 @@
 [project]
-name = "zunda-mcp"
+name = "zundamon-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Model Context Protocol server for text-to-speech using VOICEVOX with Zundamon voice character"
 readme = "README.md"
 requires-python = ">=3.11"
+license = {text = "MIT"}
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.15.0",
